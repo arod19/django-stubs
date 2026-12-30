@@ -1,11 +1,28 @@
+from collections.abc import Callable
+from typing import Any
+
 from django.contrib.auth.models import AnonymousUser, User
 from django.http.request import HttpRequest
+from django.http.response import HttpResponseBase
 from django.utils.deprecation import MiddlewareMixin
 
 def get_user(request: HttpRequest) -> AnonymousUser | User: ...
 
 class AuthenticationMiddleware(MiddlewareMixin):
     def process_request(self, request: HttpRequest) -> None: ...
+
+class LoginRequiredMiddleware(MiddlewareMixin):
+    redirect_field_name: str = ...
+    def process_view(
+        self,
+        request: HttpRequest,
+        view_func: Callable[..., Any],
+        view_args: tuple[Any, ...],
+        view_kwargs: dict[str, Any],
+    ) -> HttpResponseBase | None: ...
+    def get_login_url(self, view_func: Callable[..., Any]) -> str: ...
+    def get_redirect_field_name(self, view_func: Callable[..., Any]) -> str: ...
+    def handle_no_permission(self, request: HttpRequest, view_func: Callable[..., Any]) -> HttpResponseBase: ...
 
 class RemoteUserMiddleware(MiddlewareMixin):
     header: str = ...
