@@ -29,6 +29,7 @@ class FileSystemStorage(Storage):
         base_url: str | None = ...,
         file_permissions_mode: int | None = ...,
         directory_permissions_mode: int | None = ...,
+        allow_overwrite: bool = ...,
     ) -> None: ...
     @property
     def base_location(self) -> str: ...
